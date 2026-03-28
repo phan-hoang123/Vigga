@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Phân tích</title><link rel="stylesheet" href="style.css" /></head>
+<body>
+<div class="app">
+  <aside class="sidebar premium-glass"><div><h2>Vigga Admin</h2><p class="muted small">AI Poultry Management</p></div><nav><a href="dashboard.html">Dashboard</a><a href="barns.html">Chuồng trại</a><a href="sensors.html">Cảm biến</a><a href="alerts.html">Cảnh báo</a><a href="camera.html">Camera</a><a href="users.html">Người dùng</a><a href="production.html">Sản lượng</a><a href="finance.html">Tài chính</a><a class="active" href="analytics.html">Phân tích</a></nav><div class="sidebar-card"><span>User</span><strong id="userName">admin</strong></div><button class="secondary" style="margin-top:16px;width:100%;padding:12px;border:none;border-radius:14px;color:#fff;cursor:pointer" onclick="logout()">Đăng xuất</button></aside>
+  <main class="main">
+    <div class="topbar"><div class="role-badge" id="roleBadge">Administrator</div></div>
+    <header class="hero premium-glass"><div><p class="tag">ANALYTICS</p><h1>Phân tích hiệu quả</h1><p>So sánh doanh thu, chi phí, giá sản phẩm và chỉ số tăng trưởng.</p></div></header>
+    <section class="cards" id="analyticsCards"></section>
+    <section class="grid two"><div class="panel premium-glass"><div class="panel-head"><h3>Biểu đồ tài chính</h3></div><canvas id="financeCanvas" height="240"></canvas></div><div class="panel premium-glass"><div class="panel-head"><h3>Chỉ số hiệu quả</h3></div><div id="metricsTable"></div></div></section>
+  </main>
+</div>
+<script src="app.js"></script><script>document.getElementById('userName').textContent=localStorage.getItem('vigga_user')||'admin'; loadAnalyticsPage();</script>
+</body></html>

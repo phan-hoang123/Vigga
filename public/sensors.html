@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cảm biến</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar premium-glass">
+      <div>
+        <h2>Vigga Admin</h2>
+        <p class="muted small">AI Poultry Management</p>
+      </div>
+      <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="barns.html">Chuồng trại</a>
+        <a class="active" href="sensors.html">Cảm biến</a>
+        <a href="alerts.html">Cảnh báo</a>
+        <a href="camera.html">Camera</a>
+        <a href="users.html">Người dùng</a>
+        <a href="production.html">Sản lượng</a>
+        <a href="finance.html">Tài chính</a>
+        <a href="analytics.html">Phân tích</a>
+      </nav>
+      <div class="sidebar-card"><span>User</span><strong id="userName">admin</strong></div>
+      <button class="secondary" style="margin-top:16px;width:100%;padding:12px;border:none;border-radius:14px;color:#fff;cursor:pointer" onclick="logout()">Đăng xuất</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar"><div class="role-badge" id="roleBadge">Administrator</div></div>
+      <header class="hero premium-glass">
+        <div>
+          <p class="tag">SENSORS</p>
+          <h1>Thiết bị cảm biến</h1>
+          <p>Theo dõi và chỉnh sửa dữ liệu nhiệt độ, độ ẩm, nước và thông gió.</p>
+        </div>
+      </header>
+
+      <section class="grid two">
+        <div class="panel premium-glass">
+          <div class="panel-head"><h3>Danh sách cảm biến</h3></div>
+          <div id="sensorList"></div>
+        </div>
+        <div class="panel premium-glass form-panel">
+          <div class="panel-head"><h3>Sửa cảm biến</h3></div>
+          <select id="sensorSelect"></select>
+          <input id="sensorName" placeholder="Tên cảm biến" />
+          <select id="sensorType">
+            <option>Nhiệt độ</option>
+            <option>Độ ẩm</option>
+            <option>Nước</option>
+            <option>Thông gió</option>
+          </select>
+          <input id="sensorBarn" placeholder="Chuồng liên kết" />
+          <input id="sensorValue" placeholder="Giá trị" />
+          <select id="sensorHealth">
+            <option>Tốt</option>
+            <option>Cảnh báo</option>
+            <option>Theo dõi</option>
+          </select>
+          <div class="row-btn"><button onclick="saveSensor()">Lưu cảm biến</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('userName').textContent = localStorage.getItem('vigga_user') || 'admin';
+    loadSensorsPage();
+  </script>
+</body>
+</html>

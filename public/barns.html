@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuồng trại</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar premium-glass">
+      <div>
+        <h2>Vigga Admin</h2>
+        <p class="muted small">AI Poultry Management</p>
+      </div>
+      <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a class="active" href="barns.html">Chuồng trại</a>
+        <a href="sensors.html">Cảm biến</a>
+        <a href="alerts.html">Cảnh báo</a>
+        <a href="camera.html">Camera</a>
+        <a href="users.html">Người dùng</a>
+        <a href="production.html">Sản lượng</a>
+        <a href="finance.html">Tài chính</a>
+        <a href="analytics.html">Phân tích</a>
+      </nav>
+      <div class="sidebar-card">
+        <span>User</span>
+        <strong id="userName">admin</strong>
+      </div>
+      <button class="secondary" style="margin-top:16px;width:100%;padding:12px;border:none;border-radius:14px;color:#fff;cursor:pointer" onclick="logout()">Đăng xuất</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="role-badge" id="roleBadge">Administrator</div>
+      </div>
+
+      <header class="hero premium-glass">
+        <div>
+          <p class="tag">BARNS MANAGEMENT</p>
+          <h1>Quản lý chuồng trại</h1>
+          <p>Thêm, sửa, xóa và theo dõi trạng thái chuồng.</p>
+        </div>
+      </header>
+
+      <section class="grid two">
+        <div class="panel premium-glass">
+          <div class="panel-head">
+            <h3>Danh sách chuồng trại</h3>
+            <div class="toolbar">
+              <input id="barnSearch" class="search" placeholder="Tìm tên chuồng..." oninput="renderBarns(currentBarns)" />
+            </div>
+          </div>
+          <div id="barnTable"></div>
+        </div>
+        <div class="panel premium-glass form-panel">
+          <div class="panel-head"><h3>Thêm / sửa chuồng trại</h3></div>
+          <input id="barnName" placeholder="Tên chuồng" />
+          <input id="barnChickens" type="number" placeholder="Số lượng gà" />
+          <input id="barnTemp" type="number" placeholder="Nhiệt độ" />
+          <input id="barnHumidity" type="number" placeholder="Độ ẩm" />
+          <select id="barnStatus">
+            <option>Ổn định</option>
+            <option>Theo dõi</option>
+            <option>Cảnh báo nhiệt độ</option>
+          </select>
+          <div class="row-btn">
+            <button onclick="saveBarn()">Lưu chuồng</button>
+            <button class="secondary" onclick="resetForm()">Làm mới</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('userName').textContent = localStorage.getItem('vigga_user') || 'admin';
+    loadBarnsPage();
+  </script>
+</body>
+</html>
